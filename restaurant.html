@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Tasty Bites Restaurant</title>
+
+<style>
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #fff8f5;
+    margin: 0;
+    padding: 0;
+  }
+
+  header {
+    background-color: #d63031;
+    color: white;
+    padding: 30px 20px;
+    text-align: center;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+  }
+
+  header h1 {
+    margin: 0;
+    font-size: 2.5em;
+  }
+
+  header p {
+    margin: 5px 0 0 0;
+    font-size: 1.1em;
+    opacity: 0.9;
+  }
+
+  .container {
+    display: flex;
+    justify-content: space-between;
+    padding: 30px;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+
+  .menu {
+    width: 65%;
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+  }
+
+  .cuisine-section {
+    background: white;
+    border-radius: 10px;
+    padding: 20px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  }
+
+  .cuisine-section h2 {
+    color: #d63031;
+    margin-bottom: 20px;
+    border-bottom: 2px solid #d63031;
+    padding-bottom: 5px;
+  }
+
+  .items-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill,minmax(180px,1fr));
+    gap: 20px;
+  }
+
+  .item-card {
+    background: #fff5f5;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+
+  .item-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+  }
+
+  .item-card img {
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+  }
+
+  .item-info {
+    padding: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .item-info span {
+    font-weight: bold;
+    font-size: 16px;
+  }
+
+  button {
+    background-color: #d63031;
+    color: white;
+    border: none;
+    padding: 5px 10px;
+    cursor: pointer;
+    border-radius: 5px;
+    font-weight: bold;
+    transition: background 0.2s;
+  }
+
+  button:hover {
+    background-color: #b71c1c;
+  }
+
+  .cart {
+    width: 30%;
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    height: fit-content;
+    position: sticky;
+    top: 30px;
+  }
+
+  .cart h2 {
+    color: #d63031;
+    margin-bottom: 20px;
+  }
+
+  .cart ul {
+    list-style: none;
+    padding: 0;
+    max-height: 400px;
+    overflow-y: auto;
+  }
+
+  .cart ul li {
+    padding: 8px 0;
+    border-bottom: 1px solid #eee;
+  }
+
+  .total {
+    font-weight: bold;
+    margin-top: 15px;
+    font-size: 1.2em;
+  }
+
+  @media (max-width: 900px) {
+    .container {
+      flex-direction: column;
+    }
+    .menu, .cart {
+      width: 100%;
+    }
+    .items-grid {
+      grid-template-columns: repeat(auto-fill,minmax(150px,1fr));
+    }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>🍽️ Tasty Bites Restaurant</h1>
+  <p>Select your favorite dishes and view your bill</p>
+</header>
+
+<div class="container">
+  <div class="menu">
+
+    <!-- Italian Cuisine -->
+    <div class="cuisine-section">
+      <h2>Italian</h2>
+      <div class="items-grid">
+        <div class="item-card">
+          <img src="pizza.jpg" alt="Pizza">
+          <div class="item-info">
+            <span>Pizza - ₹250</span>
+            <button onclick="addToCart('Pizza',250)">Add</button>
+          </div>
+        </div>
+
+        <div class="item-card">
+          <img src="pasta.jpg" alt="Pasta">
+          <div class="item-info">
+            <span>Pasta - ₹200</span>
+            <button onclick="addToCart('Pasta',200)">Add</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- American Cuisine -->
+    <div class="cuisine-section">
+      <h2>American</h2>
+      <div class="items-grid">
+        <div class="item-card">
+          <img src="burger.jpg" alt="Burger">
+          <div class="item-info">
+            <span>Burger - ₹150</span>
+            <button onclick="addToCart('Burger',150)">Add</button>
+          </div>
+        </div>
+
+        <div class="item-card">
+          <img src="fries.jpg" alt="Fries">
+          <div class="item-info">
+            <span>French Fries - ₹100</span>
+            <button onclick="addToCart('French Fries',100)">Add</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Chinese Cuisine -->
+    <div class="cuisine-section">
+      <h2>Chinese</h2>
+      <div class="items-grid">
+        <div class="item-card">
+          <img src="noodles.jpg" alt="Noodles">
+          <div class="item-info">
+            <span>Noodles - ₹180</span>
+            <button onclick="addToCart('Noodles',180)">Add</button>
+          </div>
+        </div>
+
+        <div class="item-card">
+          <img src="gobi-manchurian-featured.jpg" alt="Veg Manchurian">
+          <div class="item-info">
+            <span>Veg Manchurian - ₹200</span>
+            <button onclick="addToCart('Veg Manchurian',200)">Add</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Indian Cuisine -->
+    <div class="cuisine-section">
+      <h2>Indian</h2>
+      <div class="items-grid">
+        <div class="item-card">
+          <img src="paneerbutter.jpg" alt="Paneer Butter Masala">
+          <div class="item-info">
+            <span>Paneer Butter Masala - ₹220</span>
+            <button onclick="addToCart('Paneer Butter Masala',220)">Add</button>
+          </div>
+        </div>
+
+        <div class="item-card">
+          <img src="biryani.jpg" alt="Veg Biryani">
+          <div class="item-info">
+            <span>Veg Biryani - ₹250</span>
+            <button onclick="addToCart('Veg Biryani',250)">Add</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="cart">
+    <h2>Your Cart</h2>
+    <ul id="cartItems"></ul>
+    <p class="total">Total Bill: ₹<span id="total">0</span></p>
+  </div>
+</div>
+
+<script>
+let cart = [];
+let totalBill = 0;
+
+function addToCart(itemName, price) {
+  cart.push({ name: itemName, price: price });
+  totalBill += price;
+  displayCart();
+}
+
+function displayCart() {
+  let cartList = document.getElementById("cartItems");
+  cartList.innerHTML = "";
+
+  for (let i = 0; i < cart.length; i++) {
+    let li = document.createElement("li");
+    li.textContent = cart[i].name + " - ₹" + cart[i].price;
+    cartList.appendChild(li);
+  }
+
+  document.getElementById("total").innerText = totalBill;
+}
+</script>
+
+</body>
+</html>
